@@ -2,6 +2,8 @@
 
 Personal portfolio: data science and AI engineering projects, achievements, experience and contact.
 
+**Live:** https://kriti-kumari-portfolio.vercel.app
+
 A static site with no build step: `index.html`, `styles.css`, `script.js` and the files in `assets/`.
 
 ## Run locally
