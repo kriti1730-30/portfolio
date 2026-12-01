@@ -141,18 +141,6 @@ p { text-wrap: pretty; }
   .glass { background: rgb(255 255 255 / 0.9); }
 }
 
-/* ---------- Icons ---------- */
-.icon {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
@@ -173,8 +161,8 @@ p { text-wrap: pretty; }
   transition-timing-function: ease-out;
 }
 /* Optical alignment: 2px less padding on the icon side. */
-.btn > .icon:first-child:not(:last-child) { margin-inline-start: -2px; }
-.btn > .icon:last-child:not(:first-child) { margin-inline-end: -2px; }
+.btn > .ico:first-child:not(:last-child) { margin-inline-start: -2px; }
+.btn > .ico:last-child:not(:first-child) { margin-inline-end: -2px; }
 
 .btn-primary {
   background: var(--ink);
@@ -198,7 +186,7 @@ p { text-wrap: pretty; }
 }
 
 .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
-.btn-sm .icon { width: 16px; height: 16px; stroke-width: 2.6; }
+.btn-sm .ico { width: 16px; height: 16px; }
 .btn-block { width: 100%; }
 
 @media (hover: hover) {
@@ -212,6 +200,7 @@ p { text-wrap: pretty; }
   .copy-btn:not(:disabled):active { scale: 0.96; }
 }
 
+/* A bare icon link: no box around it, just a 44px hit area. */
 .icon-btn {
   display: grid;
   place-items: center;
@@ -220,12 +209,13 @@ p { text-wrap: pretty; }
   border-radius: var(--r-control);
   color: var(--ink-2);
   -webkit-tap-highlight-color: transparent;
-  transition-property: scale, background-color, color;
+  transition-property: scale, color;
   transition-duration: 150ms;
   transition-timing-function: ease-out;
 }
+.icon-btn .ico { width: 24px; height: 24px; }
 @media (hover: hover) {
-  .icon-btn:hover { color: var(--accent); background: rgb(255 255 255 / 0.8); }
+  .icon-btn:hover { color: var(--accent); }
 }
 
 /* ---------- Header ---------- */
@@ -236,14 +226,17 @@ p { text-wrap: pretty; }
   padding-inline: 16px;
 }
 
+/* Three columns: name on the left, links (or Resume on phones) in the middle,
+   Resume (or the menu button on phones) on the right. */
 .nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
   max-width: var(--container);
   height: 62px;
   margin-inline: auto;
-  padding: 0 8px 0 12px;
+  padding: 0 8px 0 18px;
   border-radius: var(--r-nav);
   transition-property: box-shadow, background-color;
   transition-duration: 200ms;
@@ -252,13 +245,10 @@ p { text-wrap: pretty; }
 .is-scrolled .nav { box-shadow: var(--glass-hi), var(--glass-ring), var(--shadow-2); }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  justify-self: start;
   text-decoration: none;
-  border-radius: 10px;
+  border-radius: 8px;
 }
-.brand-mark { width: 34px; height: 34px; flex: none; }
 .brand-name {
   font-family: var(--font-display);
   font-size: 19px;
@@ -269,7 +259,6 @@ p { text-wrap: pretty; }
 .nav-links {
   display: flex;
   gap: 2px;
-  margin-inline: auto;
 }
 .nav-links a,
 .mobile-menu a {
@@ -297,22 +286,22 @@ p { text-wrap: pretty; }
   .mobile-menu a:hover { background: rgb(255 255 255 / 0.5); color: var(--ink); }
 }
 
-.nav-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
-.nav-links + .nav-actions { margin-inline-start: 0; }
+.nav-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
 
+/* A bare menu icon: no box, 44px hit area. */
 .menu-toggle {
   display: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid transparent;
+  width: 44px;
+  height: 44px;
+  border: 0;
   border-radius: var(--r-control);
-  background: rgb(255 255 255 / 0.55);
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7);
   -webkit-tap-highlight-color: transparent;
 }
+.menu-toggle .ico { width: 24px; height: 24px; }
 .menu-toggle .icon-close { display: none; }
 .menu-toggle[aria-expanded="true"] .icon-menu { display: none; }
 .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
@@ -341,6 +330,16 @@ p { text-wrap: pretty; }
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+.availability {
+  margin-bottom: 26px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-wrap: balance;
 }
 
 .hero-title {
@@ -397,22 +396,14 @@ p { text-wrap: pretty; }
 }
 .chips-sm li { padding: 3px 9px; font-size: 12.5px; }
 
+/* Card icons stand on their own: no tile or box behind them. */
 .icon-tile {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
   flex: none;
-  border: 1px solid transparent;
-  border-radius: var(--r-control);
-  background: linear-gradient(135deg, #ffffff, #e3eafa);
   color: var(--accent);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.9),
-    0 1px 2px rgb(23 35 80 / 0.1),
-    0 6px 12px -6px rgb(63 111 242 / 0.4);
 }
-.icon-tile .icon { width: 20px; height: 20px; stroke-width: 2; }
+.icon-tile .ico { width: 30px; height: 30px; }
 
 /* ---------- About ---------- */
 .about-grid {
@@ -427,7 +418,8 @@ p { text-wrap: pretty; }
 .focus-list { display: grid; gap: 16px; }
 .focus-card {
   display: flex;
-  gap: 16px;
+  align-items: flex-start;
+  gap: 18px;
   padding: 22px 24px;
   border-radius: var(--r-card);
 }
@@ -441,7 +433,9 @@ p { text-wrap: pretty; }
   gap: 20px;
 }
 .skill-card { padding: 24px; border-radius: var(--r-card); }
-.skill-card h3 { margin: 18px 0 14px; font-size: 18px; }
+.skill-card .icon-tile { justify-content: start; }
+.skill-card h3 { margin: 14px 0 14px; font-size: 18px; }
+.award .icon-tile { justify-content: start; }
 
 /* ---------- Projects ---------- */
 .projects-live,
@@ -571,7 +565,7 @@ p { text-wrap: pretty; }
   transition-duration: 150ms;
   transition-timing-function: ease-out;
 }
-.tab .icon { width: 16px; height: 16px; stroke-width: 2.6; }
+.tab .ico { width: 16px; height: 16px; }
 .tab[aria-selected="true"] {
   background: #fff;
   color: var(--ink);
@@ -644,6 +638,7 @@ p { text-wrap: pretty; }
   padding: 20px 22px;
   border-radius: var(--r-nav);
 }
+.contact-card .icon-tile .ico { width: 26px; height: 26px; }
 .contact-text { min-width: 0; }
 .contact-text h3 { font-size: 15.5px; }
 .contact-text a,
@@ -676,9 +671,9 @@ p { text-wrap: pretty; }
 @media (hover: hover) {
   .copy-btn:hover { background: #fff; }
 }
-.copy-icons { position: relative; width: 16px; height: 16px; }
-.copy-icons .icon { position: absolute; inset: 0; width: 16px; height: 16px; stroke-width: 2.6; }
-.copy-icons .icon {
+.copy-icons { position: relative; display: inline-block; width: 16px; height: 16px; }
+.copy-icons .ico { position: absolute; inset: 0; width: 16px; height: 16px; }
+.copy-icons .ico {
   transition-property: opacity, scale, filter;
   transition-duration: 300ms;
   transition-timing-function: var(--ease-out-soft);
@@ -733,6 +728,11 @@ p { text-wrap: pretty; }
   font-size: 14px;
   color: var(--muted);
 }
+.credit { font-size: 12.5px; }
+.credit a { color: inherit; }
+@media (hover: hover) {
+  .credit a:hover { color: var(--accent-ink); }
+}
 
 /* ==========================================================================
    Motion. Movement, scale and blur run only without a reduced-motion preference;
@@ -782,8 +782,10 @@ p { text-wrap: pretty; }
 
 @media (max-width: 960px) {
   .nav-links { display: none; }
-  .menu-toggle { display: grid; }
-  .nav-actions { margin-inline-start: auto; }
+  /* Resume and menu become grid items: Resume in the middle, menu on the right. */
+  .nav-actions { display: contents; }
+  .nav-actions > .btn { justify-self: center; }
+  .menu-toggle { display: grid; justify-self: end; }
 
   .hero { padding-top: 120px; }
 
@@ -808,6 +810,7 @@ p { text-wrap: pretty; }
   .section-head p { font-size: 16.5px; }
 
   .hero { min-height: 0; padding: 120px 0 80px; }
+  .availability { font-size: 12.5px; padding: 7px 14px; border-radius: var(--r-inner); }
   .hero-actions { width: 100%; }
   .hero-actions .btn { flex: 1 1 auto; }
 
